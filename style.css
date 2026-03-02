@@ -1,0 +1,200 @@
+/* --- Variables & Reset --- */
+:root {
+    --main-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background-color: var(--bg-color);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+}
+
+.main-wrapper {
+    width: 100%;
+    max-width: 600px;
+}
+
+/* --- Profile Card --- */
+.profile-card {
+    background: var(--card-bg);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.cover-photo {
+    height: 220px; /* On augmente la hauteur pour mieux voir l'image */
+    background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200'); 
+    background-size: cover; /* L'image remplit toute la zone sans se déformer */
+    
+    /* IMPORTANT : 'center' centre l'image. 
+    */
+    background-position: center; 
+    
+    position: relative;
+    border-radius: 30px 30px 0 0; /* Garde les arrondis du haut seulement */
+}
+
+/* On ajoute un dégradé sombre très léger en bas de la bannière 
+   pour que la transition avec le blanc de la carte soit plus douce */
+.cover-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.3) 100%);
+}
+
+.profile-content {
+    padding: 0 40px 40px 40px;
+    margin-top: -70px; /* La photo de profil chevauche la bannière */
+    position: relative;
+    z-index: 10; /* Force la photo à passer devant le dégradé de la bannière */
+}
+
+.profile-img {
+    width: 140px; /* Un peu plus grande pour le style */
+    height: 140px;
+    border-radius: 50%;
+    border: 7px solid white; /* Bordure épaisse pour bien détacher la photo de l'image de fond */
+    object-fit: cover;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    background-color: white; /* Évite la transparence pendant le chargement */
+}
+
+.name {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px; /* Un peu plus grand pour l'impact */
+    margin: 15px 0 5px;
+    letter-spacing: -1.5px;
+    
+    /* On applique le dégradé à tout le texte ici */
+    background: var(--main-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block; /* Important pour que le dégradé s'adapte au texte */
+}
+
+/* Tu peux supprimer ou ignorer la classe .accent car elle ne sert plus */
+
+.accent {
+    background: var(--main-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.school-badge {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #6366f1;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.description {
+    line-height: 1.8;
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 35px;
+    background: var(--text-dark);
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* --- Passions Grid --- */
+.section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.hobby-item {
+    height: 150px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    transition: 0.4s ease;
+}
+
+/* Images de fond (Unsplash) */
+.music { background-image: url('https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRkYrM-qEFuUsfKE7evy567Duid0NBONNXqy58S_kAomw1pQsBpiToleDViuIz1'); }
+.football { background-image: url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=300'); }
+.gaming { background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=300'); }
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px;
+}
+
+.overlay i { font-size: 24px; margin-bottom: 8px; }
+
+.hobby-item:hover { transform: scale(1.05); }
+
+/* --- Footer --- */
+.social-footer {
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+.social-link {
+    display: inline-flex;
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    margin: 0 10px;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 20px;
+    color: var(--text-muted);
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.social-link.li:hover { color: #0077b5; transform: translateY(-5px); }
+.social-link.ig:hover { color: #E1306C; transform: translateY(-5px); }
